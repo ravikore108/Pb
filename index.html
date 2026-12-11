@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SevaConnect - Volunteer NGO Matching Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">S</div>
+    SevaConnect
+  </div>
+  <nav>
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('volunteer',this)">Volunteer</button>
+    <button onclick="showPage('ngo',this)">NGO Portal</button>
+    <button onclick="showPage('matching',this)">Matching</button>
+    <button onclick="showPage('impact',this)">Impact Dashboard</button>
+    <button class="nav-start" onclick="showPage('volunteer',this)">Get Started</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME PAGE -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Volunteer • Help • Make a difference</div>
+        <h1>Find the right<br><span>way to help.</span></h1>
+        <p>
+          SevaConnect helps volunteers find NGOs that need their skills.
+          Choose your skill, location and available days.
+          We will show you volunteering opportunities that match your details.
+        </p>
+        <div class="hero-actions">
+          <button class="btn primary" onclick="showPage('volunteer')">Register as Volunteer →</button>
+          <button class="btn secondary" onclick="showPage('ngo')">View NGO Opportunities</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-circle">🤝</div>
+        <div class="float a">🌱 Make an impact</div>
+        <div class="float b">💚 Together for good</div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Our process</div>
+        <h2>How SevaConnect works</h2>
+        <p>Follow these three simple steps.</p>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">📝</div>
+        <h3>1. Register</h3>
+        <p>Enter your name, skill, preferred location and available days in the volunteer registration form.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🎯</div>
+        <h3>2. Find a Match</h3>
+        <p>Our matching system compares your details with NGO requirements and shows a matching percentage.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌍</div>
+        <h3>3. Track Your Impact</h3>
+        <p>View a sample dashboard showing volunteer hours, points, activities and a certificate preview.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Who can use SevaConnect?</div>
+        <h2>Two ways to participate</h2>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">🙋</div>
+        <h3>For Volunteers</h3>
+        <p>Register your skills and availability to discover suitable volunteering opportunities.</p>
+        <button class="btn soft card-button" onclick="showPage('volunteer')">Register Now →</button>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🏢</div>
+        <h3>For NGOs</h3>
+        <p>Add your volunteer requirements so that suitable volunteers can find your opportunities.</p>
+        <button class="btn soft card-button" onclick="showPage('ngo')">View NGO Portal →</button>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💚</div>
+        <h3>Our Goal</h3>
+        <p>Bring volunteers and NGOs together through skill, location and availability-based matching.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOLUNTEER PAGE -->
+  <section id="volunteer" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">Step 1 – Volunteer Registration</div>
+      <h2>Tell us about yourself</h2>
+      <p>
+        Enter your details and choose what you can do, where you can help
+        and when you are available. We will use this information to find
+        suitable NGO opportunities.
+      </p>
+    </div>
+
+    <div class="instruction">
+      <p><b>How to register:</b> Fill in all the fields below and click
+      "Save My Profile". Your matching opportunities will then be displayed.</p>
+    </div>
+
+    <div class="form-card">
+      <form id="volunteerForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="vname">Full Name</label>
+            <input id="vname" placeholder="Example: Rahul Kumar" required>
+          </div>
+          <div class="field">
+            <label for="vphone">Phone Number</label>
+            <input id="vphone" type="tel" pattern="[0-9]{10}" maxlength="10"
+              placeholder="Enter 10-digit phone number" required>
+          </div>
+          <div class="field">
+            <label for="vskill">What skill can you offer?</label>
+            <select id="vskill" required>
+              <option value="">Choose your skill</option>
+              <option>Teaching</option>
+              <option>Cleaning</option>
+              <option>Cooking</option>
+              <option>Medical</option>
+              <option>Technology</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="vlocation">Where can you volunteer?</label>
+            <select id="vlocation" required>
+              <option value="">Choose your location</option>
+              <option>Indiranagar</option>
+              <option>MG Road</option>
+              <option>Baiyyappanahalli</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="vavailability">When are you available?</label>
+            <select id="vavailability" required>
+              <option value="">Choose available days</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+              <option>Weekdays</option>
+            </select>
+          </div>
+        </div>
+        <p class="form-note">Your information is used in this website demo to calculate matching results.</p>
+        <button class="btn primary" type="submit">Save My Profile and Find Matches →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- NGO PAGE -->
+  <section id="ngo" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">NGO Portal</div>
+      <h2>Find volunteers for your NGO</h2>
+      <p>
+        NGOs can publish opportunities by telling volunteers what skill
+        is needed, where the activity takes place and when help is required.
+      </p>
+    </div>
+
+    <div class="instruction">
+      <p><b>For NGOs:</b> Browse the sample opportunities below.
+      To add a new one, complete the form at the bottom of this page.</p>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h3>Available volunteer opportunities</h3>
+        <p>These are example opportunities in the website demo.</p>
+      </div>
+    </div>
+    <div class="cards-grid" id="ngoCards"></div>
+
+    <div class="section-head">
+      <div>
+        <h3>Post a new opportunity</h3>
+        <p>Enter the details of the volunteers your NGO needs.</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="ngoForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="nname">NGO Name</label>
+            <input id="nname" placeholder="Enter NGO name" required>
+          </div>
+          <div class="field">
+            <label for="ntitle">Opportunity Name</label>
+            <input id="ntitle" placeholder="Example: Weekend Teaching" required>
+          </div>
+          <div class="field">
+            <label for="nskill">Which skill is required?</label>
+            <select id="nskill" required>
+              <option value="">Choose required skill</option>
+              <option>Teaching</option>
+              <option>Cleaning</option>
+              <option>Cooking</option>
+              <option>Medical</option>
+              <option>Technology</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nlocation">Where is help needed?</label>
+            <select id="nlocation" required>
+              <option value="">Choose location</option>
+              <option>Indiranagar</option>
+              <option>MG Road</option>
+              <option>Baiyyappanahalli</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="navailability">When are volunteers needed?</label>
+            <select id="navailability" required>
+              <option value="">Choose required days</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+              <option>Weekdays</option>
+            </select>
+          </div>
+        </div>
+        <p class="form-note">Your new opportunity will appear in the list above and in the matching results.</p>
+        <button class="btn primary" type="submit">Publish NGO Opportunity →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MATCHING PAGE -->
+  <section id="matching" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">Step 2 – Volunteer Matching</div>
+      <h2>Opportunities for you</h2>
+      <p>
+        SevaConnect compares your volunteer details with NGO requirements.
+        A higher percentage means more details match.
+      </p>
+    </div>
+
+    <div class="card criteria">
+      <h3>How does matching work?</h3>
+      <p>The system checks three things:</p>
+      <div class="match-details">
+        <span>🎯 Skill match = <b>40 points</b></span>
+        <span>📍 Location match = <b>30 points</b></span>
+        <span>🗓️ Availability match = <b>30 points</b></span>
+      </div>
+      <p class="criteria-note">All three match = 100%. The system calculates the score for every available NGO opportunity.</p>
+    </div>
+
+    <div id="matchResults">
+      <div class="empty">
+        <div class="empty-icon">🙋</div>
+        <b>No volunteer profile found.</b><br>
+        First register as a volunteer to see matching opportunities.<br><br>
+        <button class="btn primary" onclick="showPage('volunteer')">Register as Volunteer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT PAGE -->
+  <section id="impact" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">Step 3 – Impact Tracking</div>
+      <h2>Your contribution dashboard</h2>
+      <p>
+        See how a volunteer dashboard can display hours,
+        contribution points, completed activities and recognition.
+      </p>
+    </div>
+
+    <div class="impact-banner">
+      <div class="eyebrow banner-eyebrow">Your volunteering journey</div>
+      <h2 id="impactName">Welcome, Volunteer!</h2>
+      <p>Every small action can make a positive difference.</p>
+    </div>
+
+    <div class="demo-note">
+      <b>Demo information:</b> The hours, points and activities shown below
+      are sample values for this project. They are not actual or verified
+      volunteer records.
+    </div>
+
+    <div class="impact-grid">
+      <div class="impact-box">
+        <strong id="hours">10</strong>
+        <span>Total Volunteer Hours</span>
+      </div>
+      <div class="impact-box">
+        <strong id="points">100</strong>
+        <span>Contribution Points</span>
+      </div>
+      <div class="impact-box">
+        <strong id="activities">3</strong>
+        <span>Activities Completed</span>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h3>Achievements</h3>
+        <p>Example badges to recognize volunteer contributions.</p>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">🌱</div>
+        <h3>First Step</h3>
+        <p>Created a volunteer profile.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💚</div>
+        <h3>Helping Hand</h3>
+        <p>Participated in community service.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🏅</div>
+        <h3>Change Maker</h3>
+        <p>Contributed towards positive change.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h3>Certificate Preview</h3>
+        <p>A sample certificate of appreciation for the website demonstration.</p>
+      </div>
+    </div>
+
+    <div class="certificate-wrap" id="certificateArea">
+      <div class="certificate">
+        <div class="cert-logo">✦ &nbsp; SEVACONNECT &nbsp; ✦</div>
+        <div class="cert-heading">Certificate of Appreciation</div>
+        <div class="gold-line"></div>
+        <div class="cert-small">THIS CERTIFICATE IS PROUDLY PRESENTED TO</div>
+        <div class="recipient" id="certName">Volunteer Name</div>
+        <div class="cert-message">
+          In recognition of your dedication, kindness and valuable
+          contribution towards community service. Your willingness
+          to help others inspires positive change and makes our
+          community stronger.
+        </div>
+        <div class="gold-line"></div>
+        <div class="cert-footer">
+          <div>
+            <div id="certDate">10 December 2026</div>
+            <div class="signature">Date of Issue</div>
+          </div>
+          <div>
+            <div class="cert-brand">SevaConnect</div>
+            <div class="signature">Project Demo</div>
+          </div>
+        </div>
+        <div class="cert-id" id="certId">Sample Certificate Preview</div>
+      </div>
+    </div>
+
+    <div class="certificate-actions no-print">
+      <button class="btn primary" onclick="printCertificate()">Print / Save Certificate as PDF ↓</button>
+      <p>Select "Save as PDF" in the print window to save this sample certificate.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div><strong>SevaConnect</strong> — Right Volunteer, Right NGO, Right Time.</div>
+  <div>Connecting people with purpose. © 2026 SevaConnect</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
